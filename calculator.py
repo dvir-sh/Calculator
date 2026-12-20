@@ -122,4 +122,4 @@ def calculate(expression: str) -> float:
     try:
         return Parser(tokenize(expression)).parse()
     except RecursionError as error:
-        raise ExpressionSyntaxError("Too many parentheses") from error
+        raise ExpressionSyntaxError("Expression is too long") from error

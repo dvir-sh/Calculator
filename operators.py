@@ -46,9 +46,10 @@ def check_result(value):
 def run_operation(operation, *operands):
     try:
         return check_result(operation(*operands))
+    except OverflowError as error:
+        raise CalculationError("Result too large") from error
     except ArithmeticError as error:
         raise CalculationError(str(error)) from error
-
 
 BINARY_OPERATORS = {
     "+": (1, lambda left, right: left + right),
