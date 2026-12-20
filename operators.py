@@ -51,6 +51,7 @@ def run_operation(operation, *operands):
     except ArithmeticError as error:
         raise CalculationError(str(error)) from error
 
+
 BINARY_OPERATORS = {
     "+": (1, lambda left, right: left + right),
     "-": (1, lambda left, right: left - right),
