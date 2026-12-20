@@ -146,3 +146,26 @@ def test_too_many_parentheses():
     expression = "(" * 2000 + "1" + ")" * 2000
     with pytest.raises(ExpressionSyntaxError):
         calculate(expression)
+
+
+@pytest.mark.parametrize(
+    "expression, expected",
+    [
+        ("123#", 6),
+        ("99##", 9),
+        ("2.3#", 5),
+        ("-123#", -6),
+        ("(12+21)#", 6),
+        ("2*123#", 12),
+        ("12#^2", 9),
+        ("12^2#", 144),
+    ],
+)
+def test_digit_sum(expression, expected):
+    assert calculate(expression) == pytest.approx(expected)
+
+
+@pytest.mark.parametrize("expression", ["0#", "(-12)#", "2+-12#"])
+def test_invalid_digit_sum(expression):
+    with pytest.raises(CalculationError):
+        calculate(expression)

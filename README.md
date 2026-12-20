@@ -18,8 +18,7 @@ The calculator works with:
 
 Basic operations: `+`, `-`, `*`, `/`, `^`, `%`
 Maximum `$`, minimum (`&`) and average `@`
-Negative `~` and factorial `!`
-
+Negative `~`, factorial `!` and digit sum `#`
 ## Tests
 
 Install the development requirements:

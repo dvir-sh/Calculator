@@ -35,6 +35,18 @@ def factorial(value):
     return result
 
 
+def digit_sum(value):
+    if value <= 0:
+        raise CalculationError("Digit sum requires a positive number")
+
+    digits = str(value).split("e")[0]
+    result = 0
+    for char in digits:
+        if char.isdigit():
+            result += int(char)
+    return result
+
+
 def check_result(value):
     if isinstance(value, complex):
         raise CalculationError("Result is not a real number")
@@ -63,4 +75,4 @@ BINARY_OPERATORS = {
 }
 
 PREFIX_OPERATORS = {"~": lambda value: -value}
-POSTFIX_OPERATORS = {"!": factorial}
+POSTFIX_OPERATORS = {"!": factorial, "#": digit_sum}
