@@ -39,7 +39,7 @@ def digit_sum(value):
     if value <= 0:
         raise CalculationError("Digit sum requires a positive number")
 
-    digits = str(value).split("e")[0]
+    digits = format(value, ".15g").split("e")[0]
     result = 0
     for char in digits:
         if char.isdigit():
@@ -58,8 +58,6 @@ def check_result(value):
 def run_operation(operation, *operands):
     try:
         return check_result(operation(*operands))
-    except OverflowError as error:
-        raise CalculationError("Result too large") from error
     except ArithmeticError as error:
         raise CalculationError(str(error)) from error
 
