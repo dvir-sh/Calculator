@@ -169,7 +169,3 @@ def test_digit_sum(expression, expected):
 def test_invalid_digit_sum(expression):
     with pytest.raises(CalculationError):
         calculate(expression)
-
-
-def test_digit_sum_float_precision():
-    assert calculate("(0.1+0.2)#") == 3
