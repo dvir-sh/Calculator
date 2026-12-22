@@ -39,7 +39,7 @@ def digit_sum(value):
     if value <= 0:
         raise CalculationError("Digit sum requires a positive number")
 
-    digits = format(value, ".15g").split("e")[0]
+    digits = str(value).split("e")[0]
     result = 0
     for char in digits:
         if char.isdigit():
